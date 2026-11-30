@@ -11,15 +11,16 @@ The dt0::sequence originates from the dt0::cluster and its subcontainer/s class.
 
 You can look at the dt0::cluster and dt0::cluster_unit here: https://github.com/tryphonx7D4/dt0-cluster-dt0-cluster_unit.
 
-## Performance & Benchmark Gains
+## Performance Highlights
 
-Benchmarked on **MSVC 1951 (Release `/O2`, `NDEBUG`)** at **`N = 100,000`** elements using **`4 KB` page-aligned chunks**:
+> **Benchmark Note:** The metrics below were captured on **MSVC 1951 (`NDEBUG`) with `/Od` (compiler optimizations & inlining disabled)** at `N = 100,000` elements. Measuring with optimizations disabled isolates raw instruction count, memory allocation frequency, and cache locality without hiding abstraction overhead behind compiler inlining.
 
-* **2.2x–2.4x faster than `std::deque` on 4-byte integers:** Achieves **`6.26 ns/elem`** on `push_back` (vs. `13.56 ns/elem`) and **`6.01 ns/elem`** on `push_front` (vs. `14.34 ns/elem`).
-* **6.27x faster than `std::deque` on 64-byte structs:** Completes `push_back` in **`16.00 ns/elem`** (vs. `100.24 ns/elem`), eliminating per-element small-block heap thrashing.
-* **3.8x faster than unreserved `std::vector` on 64-byte structs:** Beats `std::vector` (`61.15 ns/elem`) without requiring upfront `reserve()`, avoiding geometric reallocation copies while preserving full pointer and reference stability—and matching pre-reserved `std::vector` (`17.27 ns/elem`).
-* **20% faster sequential iteration than `std::deque`:** Traverses 4-byte elements across chunk boundaries in **`0.46 ns/elem`** (vs. `0.55 ns/elem`).
-* **Optimal `4 KB` OS-page chunk granularity:** Aligning chunk size to a single virtual memory page (`4096` bytes) keeps active allocations L1-cache-resident and avoids the OS `VirtualAlloc` / page-fault overhead seen at `256 KB`–`1024 KB` chunk sizes.
+* **5.5x faster than `std::deque` on 4-byte integers:** Completes `push_back` in **`15.73 ns/elem`** (vs. `87.13 ns/elem`) and `push_front` in **`15.62 ns/elem`** (vs. `84.86 ns/elem`) with `4 KB` chunks.
+* **3.8x faster than `std::deque` on 64-byte structs:** Executes `push_back` in **`52.98 ns/elem`** (`4 KB` chunks) and **`52.04 ns/elem`** (`64 KB` chunks) compared to `std::deque`'s `201.21 ns/elem`.
+* **Nearly 2x faster than unreserved `std::vector` on 64-byte structs:** Outperforms `std::vector` (`104.95 ns/elem`) without requiring upfront `reserve()`, avoiding geometric reallocation copies while preserving full pointer and reference stability.
+* **Nearly 2x faster sequential iteration than `std::deque`:** Traverses `100,000` integers across chunk boundaries in **`5.95 ns/elem`** vs. `std::deque`'s `11.65 ns/elem`.
+* **Page-Aligned `4 KB` Sweet Spot:** Aligning chunk size to a single OS virtual memory page (`4096` bytes) keeps active segments L1-cache-resident while avoiding the OS `VirtualAlloc` / page-fault overhead seen at `256 KB`–`1024 KB` segment sizes.
+
 
 ## Latest benchmarks
 
