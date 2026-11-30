@@ -23,7 +23,7 @@ Benchmarked on **MSVC 1951 (Release `/O2`, `NDEBUG`)** at **`N = 100,000`** elem
 
 ## Latest benchmarks
 
-**Environment:** `MSVC 1951` • **Build:** `Release (NDEBUG defined)` • **Sizes:** `int = 4 B`, `Big = 64 B`
+**Environment:** `MSVC 1951` and OPTIMIZATION DISABLED • **Build:** `Release (NDEBUG defined)` • **Sizes:** `int = 4 B`, `Big = 64 B`
 
 ### `N = 1,000` (`int` — 4 B)
 
