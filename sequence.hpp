@@ -1,3 +1,6 @@
+/* Copyright (c) 2026 Daniel Trifunoski
+   SPDX-License-Identifier: Zlib */
+
 #ifndef SEQUENCE_HPP
 #define SEQUENCE_HPP
 
