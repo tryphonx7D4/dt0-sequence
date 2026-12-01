@@ -1,5 +1,5 @@
 /*
- * dt0-sequence (sequence_old_impl.hpp) - Segmented Double-Ended Chunked Container
+ * dt0-sequence (sequence_old.hpp) - Segmented Double-Ended Chunked Container
  * Copyright (C) 2026 Daniel Trifunoski
  *
  * This program is free software: you can redistribute it and/or modify
