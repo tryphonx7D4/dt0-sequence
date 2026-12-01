@@ -3206,7 +3206,7 @@ namespace dt0
 
 	private:
 		/* Cluster unit core */
-		sequence_schema<value_type, allocator_type> core_;
+		sequence_layout<value_type, allocator_type> core_;
 
 		/* The capacity of the reserved data space of each heap module 
 		(excludes modules that are created or reallocated on insertion) */
