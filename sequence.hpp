@@ -16,8 +16,8 @@
  * along with this program. If not, see <https://gnu.org>.
  */
 
-#ifndef SEQUENCE_HPP
-#define SEQUENCE_HPP
+#ifndef SEQUENCE_OLD_HPP
+#define SEQUENCE_OLD_HPP
 
 #ifdef _WIN64
 #include <Windows.h>
